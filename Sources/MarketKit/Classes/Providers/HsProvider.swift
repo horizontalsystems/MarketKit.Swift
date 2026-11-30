@@ -4,6 +4,8 @@ import HsToolKit
 import ObjectMapper
 
 class HsProvider {
+    static let apiKeyHeaderName = "X-API-Key"
+
     private let baseUrl: String
     private let networkManager: NetworkManager
     private let apiKey: String?
@@ -20,7 +22,7 @@ class HsProvider {
         var headers = HTTPHeaders()
 
         if let apiKey {
-            headers.add(name: "apikey", value: apiKey)
+            headers.add(name: Self.apiKeyHeaderName, value: apiKey)
         }
 
         return headers
