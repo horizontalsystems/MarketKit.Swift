@@ -53,8 +53,7 @@ class CoinSyncer {
                         type: $0,
                         decimals: record.decimals
                     )
-                }
-            )
+                })
         }
 
         return tokenRecords
@@ -81,23 +80,7 @@ extension CoinSyncer {
                 return
             }
 
-            guard let coinsPath = Bundle.module.url(forResource: "coins", withExtension: "json", subdirectory: "Dumps") else {
-                return
-            }
-            guard let blockchainsPath = Bundle.module.url(forResource: "blockchains", withExtension: "json", subdirectory: "Dumps") else {
-                return
-            }
-            guard let tokensPath = Bundle.module.url(forResource: "tokens", withExtension: "json", subdirectory: "Dumps") else {
-                return
-            }
-
-            guard let coins = try [Coin](JSONString: String(contentsOf: coinsPath, encoding: .utf8)) else {
-                return
-            }
-            guard let blockchainRecords = try [BlockchainRecord](JSONString: String(contentsOf: blockchainsPath, encoding: .utf8)) else {
-                return
-            }
-            guard let tokenRecords = try [TokenRecord](JSONString: String(contentsOf: tokensPath, encoding: .utf8)) else {
+            guard let coinsPath = Bundle.module.url(forResource: "coins", withExtension: "json", subdirectory: "Dumps"), let blockchainsPath = Bundle.module.url(forResource: "blockchains", withExtension: "json", subdirectory: "Dumps"), let tokensPath = Bundle.module.url(forResource: "tokens", withExtension: "json", subdirectory: "Dumps"), let coins = try [Coin](JSONString: String(contentsOf: coinsPath, encoding: .utf8)), let blockchainRecords = try [BlockchainRecord](JSONString: String(contentsOf: blockchainsPath, encoding: .utf8)), let tokenRecords = try [TokenRecord](JSONString: String(contentsOf: tokensPath, encoding: .utf8)) else {
                 return
             }
 

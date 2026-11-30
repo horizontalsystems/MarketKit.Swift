@@ -160,10 +160,9 @@ extension CoinStorage {
             let request = Coin
                 .including(all: tokens)
                 .order(literal: SQL(sql: """
-                    CASE WHEN \(Coin.databaseTableName).\(Coin.Columns.marketCapRank) IS NULL THEN 1 ELSE 0 END,
-                    \(Coin.databaseTableName).\(Coin.Columns.marketCapRank) ASC
-                    """
-                ))
+                CASE WHEN \(Coin.databaseTableName).\(Coin.Columns.marketCapRank) IS NULL THEN 1 ELSE 0 END,
+                \(Coin.databaseTableName).\(Coin.Columns.marketCapRank) ASC
+                """))
                 .limit(limit)
 
             return try CoinTokensRecord.fetchAll(db, request)

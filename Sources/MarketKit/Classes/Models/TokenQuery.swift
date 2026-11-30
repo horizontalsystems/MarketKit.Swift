@@ -32,8 +32,4 @@ extension TokenQuery: Hashable {
     }
 }
 
-extension TokenQuery: Equatable {
-    public static func == (lhs: TokenQuery, rhs: TokenQuery) -> Bool {
-        lhs.blockchainType == rhs.blockchainType && lhs.tokenType == rhs.tokenType
-    }
-}
+extension TokenQuery: Equatable {}

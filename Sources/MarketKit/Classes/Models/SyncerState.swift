@@ -33,7 +33,7 @@ class SyncerState: Record {
 }
 
 extension SyncerState: CustomStringConvertible {
-    public var description: String {
+    var description: String {
         "SyncerState [key: \(key); value: \(value)]"
     }
 }

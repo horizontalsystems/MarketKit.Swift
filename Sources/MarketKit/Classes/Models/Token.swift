@@ -33,14 +33,7 @@ extension Token: Hashable {
     }
 }
 
-extension Token: Equatable {
-    public static func == (lhs: Token, rhs: Token) -> Bool {
-        lhs.coin == rhs.coin
-            && lhs.blockchain == rhs.blockchain
-            && lhs.type == rhs.type
-            && lhs.decimals == rhs.decimals
-    }
-}
+extension Token: Equatable {}
 
 extension Token: CustomStringConvertible {
     public var description: String {

@@ -227,10 +227,8 @@ public extension Kit {
     func chartPoints(coinUid: String, currencyCode: String, interval: HsPointTimePeriod, pointCount: Int) async throws -> [ChartPoint] {
         let fromTimestamp = Date().timeIntervalSince1970 - interval.interval * TimeInterval(pointCount)
 
-        let points = try await hsProvider.coinPriceChart(coinUid: coinUid, currencyCode: currencyCode, interval: interval, fromTimestamp: fromTimestamp)
+        return try await hsProvider.coinPriceChart(coinUid: coinUid, currencyCode: currencyCode, interval: interval, fromTimestamp: fromTimestamp)
             .map(\.chartPoint)
-
-        return points
     }
 
     private func intervalData(periodType: HsPeriodType) -> (interval: HsPointTimePeriod, timestamp: TimeInterval?, visible: TimeInterval) {

@@ -167,7 +167,7 @@ extension CoinPriceSyncManager: ICoinPriceManagerDelegate {
     }
 }
 
-class CountedPassthroughSubject<Output, Failure>: Subject where Failure: Error {
+class CountedPassthroughSubject<Output, Failure: Error>: Subject {
     private(set) var subscribersCount = 0
     private let subject = PassthroughSubject<Output, Failure>()
 
@@ -183,7 +183,7 @@ class CountedPassthroughSubject<Output, Failure>: Subject where Failure: Error {
         subject.send(subscription: subscription)
     }
 
-    func receive<S>(subscriber: S) where Output == S.Input, Failure == S.Failure, S: Subscriber {
+    func receive<S: Subscriber>(subscriber: S) where Output == S.Input, Failure == S.Failure {
         subject
             .handleEvents(
                 receiveSubscription: { [weak self] _ in self?.subscribersCount += 1 },

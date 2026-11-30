@@ -33,7 +33,6 @@ public extension CoinCategory {
         case .day1: return diff24H
         case .week1: return diff1W
         case .month1: return diff1M
-
         default: return diff24H
         }
     }

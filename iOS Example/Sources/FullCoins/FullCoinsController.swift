@@ -87,7 +87,7 @@ extension FullCoinsController: UITableViewDelegate {
 }
 
 extension FullCoinsController: UISearchResultsUpdating {
-    public func updateSearchResults(for searchController: UISearchController) {
+    func updateSearchResults(for searchController: UISearchController) {
         let filter = searchController.searchBar.text?.trimmingCharacters(in: .whitespaces) ?? ""
 
         if filter != currentFilter {

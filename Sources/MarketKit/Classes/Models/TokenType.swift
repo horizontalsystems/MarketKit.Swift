@@ -20,7 +20,7 @@ public enum TokenType {
     case stellar(code: String, issuer: String)
     case zanoAsset(id: String)
     case thorChainAsset(denom: String)
-    // XRP Ledger issued currency (trust-line token): `currency` in ledger form (3-char code or 40 hex), `issuer` — classic r-address
+    /// XRP Ledger issued currency (trust-line token): `currency` in ledger form (3-char code or 40 hex), `issuer` — classic r-address
     case xrpAsset(currency: String, issuer: String)
     // NEAR NEP-141 fungible token: `contractId` — token contract account id, e.g. `usdt.tether-token.near`
     case nep141(contractId: String)

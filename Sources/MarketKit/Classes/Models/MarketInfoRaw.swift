@@ -28,7 +28,7 @@ struct MarketInfoRaw: ImmutableMappable {
     let indicatorsResult: String?
     let categoryIds: [Int]?
 
-    public init(map: Map) throws {
+    init(map: Map) throws {
         uid = try map.value("uid")
         price = try? map.value("price", using: Transform.stringToDecimalTransform)
         priceChange24h = try? map.value("price_change_24h", using: Transform.stringToDecimalTransform)
